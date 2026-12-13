@@ -16,9 +16,11 @@ export default clerkMiddleware(async (auth, request) => {
   }
 });
 
+/**
+ * Le proxy ne s'exécute que sur le CMS. Le site public et /api/contact n'utilisent pas Clerk :
+ * les y soumettre ajoutait des redirections de handshake (instance de développement)
+ * et rendait chaque page dynamique. Les Server Actions du CMS sont postées sur des URL /admin.
+ */
 export const config = {
-  matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-    "/(api|trpc)(.*)",
-  ],
+  matcher: ["/admin", "/admin/:path*"],
 };

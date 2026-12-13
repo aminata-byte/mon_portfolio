@@ -29,7 +29,8 @@ setup("connexion du compte admin de test", async ({ page }) => {
     expiresInSeconds: 300,
   });
 
-  await page.goto("/");
+  // Clerk n'est chargé que sous /admin : la page de connexion sert de point d'entrée.
+  await page.goto("/admin/login");
   await clerk.signIn({ page, signInParams: { strategy: "ticket", ticket: token } });
   await page.goto("/admin");
   await expect(page.getByRole("heading", { level: 1, name: "Vue d'ensemble" })).toBeVisible();
