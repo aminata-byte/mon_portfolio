@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cx } from "@/lib/utils/cx";
 import { SectionEmpty } from "@/components/public/section-shell";
 import { getPublishedProjects, type PublicProject } from "../queries";
 
@@ -33,43 +34,52 @@ export async function ProjectsList() {
   );
 }
 
-/** Projets secondaires : liste compacte, alignée sur la grille, sans carte. */
+/** Projets secondaires : grille de 3 colonnes, capture réduite, titre et technologies. */
 function OtherProjects({ projects }: { projects: PublicProject[] }) {
   return (
-    <section aria-labelledby="titre-autres-projets" className="flex flex-col gap-6">
+    <section aria-labelledby="titre-autres-projets" className="flex flex-col gap-8">
       <h3
         id="titre-autres-projets"
-        className="font-sans text-eyebrow font-medium text-gold-deep uppercase"
+        className="flex items-center gap-4 font-sans text-eyebrow font-medium text-gold-deep uppercase"
       >
         Autres projets
+        <span aria-hidden="true" data-reveal="line" className="h-px w-12 bg-gold" />
       </h3>
-      <ul data-reveal="stagger" className="grid border-t border-ink/15 md:grid-cols-2 md:gap-x-12">
-        {projects.map((project) => (
+      <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => (
           <li
             key={project.id}
-            className="flex flex-col gap-1 border-b border-ink/15 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            data-reveal="up"
+            className={cx(
+              index % 2 === 1 && "sm:max-lg:[--reveal-delay:120ms]",
+              index % 3 === 1 && "lg:[--reveal-delay:120ms]",
+              index % 3 === 2 && "lg:[--reveal-delay:240ms]",
+            )}
           >
-            <div className="flex flex-col gap-1">
-              <Link
-                href={`/projets/${project.slug}`}
-                className="group flex items-baseline gap-2 font-medium text-ink"
-              >
-                <span className="link-draw">{project.title}</span>
-                <Arrow />
-              </Link>
+            <article className="group flex h-full flex-col gap-4">
+              <ProjectVisual
+                project={project}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              />
+              <h4 className="text-lg font-medium text-ink">
+                <Link href={`/projets/${project.slug}`} className="flex items-baseline gap-2">
+                  <span className="link-draw">{project.title}</span>
+                  <Arrow />
+                </Link>
+              </h4>
               <p className="text-sm text-ink-muted">
                 {project.technologies.length > 0
                   ? project.technologies.join(" · ")
                   : project.excerpt}
               </p>
-            </div>
-            {project.demoUrl && (
-              <p className="shrink-0 text-sm font-medium">
-                <ExternalLink href={project.demoUrl} label={`Voir la démo de ${project.title}`}>
-                  Démo
-                </ExternalLink>
-              </p>
-            )}
+              {project.demoUrl && (
+                <p className="mt-auto text-sm font-medium">
+                  <ExternalLink href={project.demoUrl} label={`Voir la démo de ${project.title}`}>
+                    Démo
+                  </ExternalLink>
+                </p>
+              )}
+            </article>
           </li>
         ))}
       </ul>
@@ -77,22 +87,43 @@ function OtherProjects({ projects }: { projects: PublicProject[] }) {
   );
 }
 
+/**
+ * Capture du projet, dévoilée au scroll et légèrement zoomée au survol de la carte.
+ * Sans capture : panneau typographique (titre du projet), pour garder la grille alignée
+ * sans inventer d'image.
+ */
+function ProjectVisual({ project, sizes }: { project: PublicProject; sizes: string }) {
+  if (!project.cover) {
+    return (
+      <div aria-hidden="true" data-reveal="image" className="overflow-hidden border border-ink/10">
+        <div className="on-dark flex aspect-[5/2] flex-col justify-end gap-3 bg-navy p-6 transition-[scale] duration-700 ease-editorial group-hover:scale-[1.04]">
+          <span className="h-px w-10 bg-gold" />
+          <span className="font-serif text-2xl leading-tight text-ivory italic">
+            {project.title}
+          </span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div data-reveal="image" className="overflow-hidden border border-ink/10">
+      <Image
+        src={project.cover.url}
+        alt={project.cover.alt}
+        width={project.cover.width ?? 1200}
+        height={project.cover.height ?? 750}
+        sizes={sizes}
+        className="aspect-[5/2] w-full object-cover object-top transition-[scale] duration-700 ease-editorial group-hover:scale-[1.04]"
+        unoptimized
+      />
+    </div>
+  );
+}
+
 function ProjectItem({ project }: { project: PublicProject }) {
   return (
     <article className="group relative flex h-full flex-col gap-5 border-t border-ink/15 pt-6">
-      {project.cover && (
-        <div data-reveal="image" className="overflow-hidden border border-ink/10">
-          <Image
-            src={project.cover.url}
-            alt={project.cover.alt}
-            width={project.cover.width ?? 1200}
-            height={project.cover.height ?? 750}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="aspect-[5/2] w-full object-cover object-top transition-[scale] duration-700 ease-editorial group-hover:scale-[1.04]"
-            unoptimized
-          />
-        </div>
-      )}
+      <ProjectVisual project={project} sizes="(min-width: 768px) 50vw, 100vw" />
 
       {project.categories.length > 0 && (
         <p className="text-eyebrow font-medium text-gold-deep uppercase">

@@ -237,6 +237,12 @@ export const projects: readonly CvProject[] = [
     excerpt: "Plateforme d'apprentissage en ligne.",
     description: "Plateforme d'apprentissage en ligne, déployée en ligne.",
     demoUrl: "https://monpremiersitedeployer.netlify.app",
+    cover: {
+      file: "plateforme-apprentissage-en-ligne.jpg",
+      alt: "Section HTML de la plateforme d'apprentissage en ligne : cartes de cours illustrées.",
+      width: 1350,
+      height: 600,
+    },
     technologies: [],
     categories: [],
   },
