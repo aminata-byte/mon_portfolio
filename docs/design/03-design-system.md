@@ -36,7 +36,7 @@ Playfair Display (titres, italique pour l'accent), Inter (texte). Échelle fluid
 - Boutons : hauteur minimale 44 px. Un seul CTA principal par écran.
 - Menu mobile (< 1024 px) : bouton texte « Menu » avec `aria-expanded`, fermeture par Échap, lien choisi ou passage en desktop.
 - Liens d'évitement « Aller au contenu » sur le site et le CMS.
-- Mouvement : transitions de 200 ms, courbe `ease-editorial` ; tout est neutralisé par `prefers-reduced-motion`.
+- Mouvement : transitions d'interface de 200 ms, apparitions au scroll de 800 à 1 200 ms, courbe `ease-editorial` ; variantes `data-reveal` : `up`, `rise`, `line`, `image`, `stagger` (voir direction artistique, § 6). Tout est neutralisé par `prefers-reduced-motion`.
 
 ## Décisions à valider
 - Couleurs ajoutées : gold-deep, mist, danger.

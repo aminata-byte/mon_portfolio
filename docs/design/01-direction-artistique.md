@@ -45,13 +45,16 @@ Le doré ne doit pas être utilisé pour du texte petit si le contraste est insu
 - Pas de gros blocs de texte ni de CTA multiples concurrents.
 
 ## 6. Motion design
-- Motion au service de la hiérarchie, de la découverte et du feedback, pas comme décoration continue.
-- Hero : entrée typographique sobre, tracé/vague avec animation lente facultative ; aucun mouvement qui gêne la lecture.
-- Sections : apparition discrète au scroll, une seule fois et sans décalage excessif.
-- Projets : hover subtil (élévation très légère, image ou détails), interaction clavier équivalente.
+Direction validée par Aminata le 2026-12-13 : « créatif mais élégant ». Le mouvement rend la page vivante tout en restant au service de la lecture.
+- Hero : titre dévoilé ligne par ligne derrière un masque, monogramme qui se pose, filets et vague tracés ; joué une fois au chargement, sans attendre le JavaScript.
+- Sections : apparition au scroll, une seule fois. Titres dévoilés depuis leur ligne de base, filets dorés tracés de gauche à droite, blocs en montée douce, listes en cascade (80 ms d'écart).
+- Projets : captures dévoilées de bas en haut avec un léger dézoom ; au survol ou au focus, zoom très léger de la capture, soulignement doré tracé sous le titre, flèche qui glisse.
+- En-tête : fin filet doré de progression de lecture (animation liée au défilement, navigateurs compatibles seulement).
 - CMS : transitions courtes et fonctionnelles, feedback clair sur les actions.
-- Durées courtes et cohérentes ; éviter parallaxe complexe, curseurs custom et animation permanente.
-- Respecter `prefers-reduced-motion`; dans ce cas, désactiver les animations non essentielles.
+- Pas de parallaxe, de défilement horizontal, de curseur personnalisé ni d'animation en boucle.
+- Le contenu n'est jamais masqué sans JavaScript ; un filet de sécurité le réaffiche si le script ne démarre pas.
+- Respecter `prefers-reduced-motion` : aucune apparition ni animation, contenu affiché immédiatement.
+- Mise en œuvre : `src/components/motion/` (attribut `data-reveal`) et `src/app/globals.css`, sans dépendance.
 
 ## 7. Responsive et accessibilité
 - Mobile-first ; vérifier au minimum 360 px, 768 px et 1280 px.

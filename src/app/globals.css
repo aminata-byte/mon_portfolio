@@ -165,3 +165,235 @@
     animation: none;
   }
 }
+
+/*
+ * Apparitions au scroll (src/components/motion/reveal.tsx).
+ * Masquage seulement si <html data-motion> : jamais sans JavaScript, jamais avec
+ * prefers-reduced-motion (le script de démarrage ne pose alors pas l'attribut).
+ *  - up     : montée et fondu (blocs, paragraphes, formulaires) ;
+ *  - rise   : titre (son enfant direct) dévoilé depuis sa ligne de base, derrière un masque ;
+ *  - line   : filet qui se trace de gauche à droite ;
+ *  - image  : capture (enfant direct) dévoilée de bas en haut, avec un léger dézoom ;
+ *  - stagger: les enfants directs apparaissent en cascade (80 ms d'écart, 12 au plus).
+ */
+html[data-motion] [data-reveal] {
+  --reveal-duration: 900ms;
+  transition:
+    opacity var(--reveal-duration) var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration) var(--ease-editorial) var(--reveal-delay, 0ms),
+    clip-path calc(var(--reveal-duration) + 300ms) var(--ease-editorial) var(--reveal-delay, 0ms);
+}
+
+html[data-motion] [data-reveal="up"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(2.5rem);
+}
+
+/*
+ * rise et image : le masque (clip-path) est posé sur l'enfant direct, jamais sur l'élément
+ * observé ; un élément entièrement découpé aurait une intersection nulle et ne serait
+ * jamais révélé.
+ */
+html[data-motion] [data-reveal="rise"] > * {
+  transition:
+    opacity 900ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 900ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    clip-path 1200ms var(--ease-editorial) var(--reveal-delay, 0ms);
+  /* Marge négative : ne coupe ni les jambages ni l'italique. */
+  clip-path: inset(-0.2em -0.2em -0.3em -0.2em);
+}
+
+html[data-motion] [data-reveal="rise"]:not([data-revealed]) > * {
+  opacity: 0;
+  transform: translateY(0.6em);
+  clip-path: inset(0 0 100% 0);
+}
+
+html[data-motion] [data-reveal="line"] {
+  transform-origin: left center;
+  --reveal-delay: 250ms;
+}
+
+html[data-motion] [data-reveal="line"]:not([data-revealed]) {
+  transform: scaleX(0);
+}
+
+html[data-motion] [data-reveal="image"] > * {
+  transition:
+    clip-path 1200ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 1600ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    scale 700ms var(--ease-editorial); /* zoom au survol (group-hover:scale) */
+  clip-path: inset(0);
+}
+
+html[data-motion] [data-reveal="image"]:not([data-revealed]) > * {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.12);
+}
+
+html[data-motion] [data-reveal="stagger"] > * {
+  transition:
+    opacity 800ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 800ms var(--ease-editorial) var(--reveal-delay, 0ms);
+}
+
+html[data-motion] [data-reveal="stagger"]:not([data-revealed]) > * {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+
+[data-reveal="stagger"] > :nth-child(2) {
+  --reveal-delay: 80ms;
+}
+[data-reveal="stagger"] > :nth-child(3) {
+  --reveal-delay: 160ms;
+}
+[data-reveal="stagger"] > :nth-child(4) {
+  --reveal-delay: 240ms;
+}
+[data-reveal="stagger"] > :nth-child(5) {
+  --reveal-delay: 320ms;
+}
+[data-reveal="stagger"] > :nth-child(6) {
+  --reveal-delay: 400ms;
+}
+[data-reveal="stagger"] > :nth-child(7) {
+  --reveal-delay: 480ms;
+}
+[data-reveal="stagger"] > :nth-child(8) {
+  --reveal-delay: 560ms;
+}
+[data-reveal="stagger"] > :nth-child(9) {
+  --reveal-delay: 640ms;
+}
+[data-reveal="stagger"] > :nth-child(10) {
+  --reveal-delay: 720ms;
+}
+[data-reveal="stagger"] > :nth-child(11) {
+  --reveal-delay: 800ms;
+}
+[data-reveal="stagger"] > :nth-child(n + 12) {
+  --reveal-delay: 880ms;
+}
+
+/* Filet de sécurité : si l'observateur ne démarre pas (data-motion reste « on »), tout réapparaît. */
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+html[data-motion="on"] [data-reveal]:not([data-revealed]),
+html[data-motion="on"] [data-reveal]:not([data-revealed]) > * {
+  animation: reveal-failsafe 1ms linear 3s forwards;
+}
+
+@media print {
+  html[data-motion] [data-reveal],
+  html[data-motion] [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Lien dont le soulignement doré se trace au survol et au focus. */
+.link-draw {
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 500ms var(--ease-editorial);
+}
+
+.link-draw:hover,
+.link-draw:focus-visible,
+.group:hover .link-draw {
+  background-size: 100% 1px;
+}
+
+/* Barre de progression de lecture sous l'en-tête (animation liée au défilement, sans JS). */
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress {
+    transform-origin: left center;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* Hero : lignes du titre dévoilées l'une après l'autre derrière un masque. */
+@keyframes hero-line {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.08) rotate(-2deg);
+  }
+}
+
+@keyframes hero-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.hero-unveil {
+  animation: hero-unveil 1300ms var(--ease-editorial) var(--hero-delay, 0ms) both;
+}
+
+.hero-line {
+  animation: hero-line 1000ms var(--ease-editorial) var(--hero-delay, 0ms) both;
+}
+
+.hero-settle {
+  animation: hero-settle 2200ms var(--ease-editorial) var(--hero-delay, 0ms) both;
+}
+
+.hero-grow {
+  transform-origin: left center;
+  animation: hero-grow 900ms var(--ease-editorial) var(--hero-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line,
+  .hero-unveil,
+  .hero-settle,
+  .hero-grow,
+  .scroll-progress {
+    animation: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}

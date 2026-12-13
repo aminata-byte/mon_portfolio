@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { MOTION_BOOT_SCRIPT } from "@/components/motion/boot";
+import { RevealObserver } from "@/components/motion/reveal";
 import { Inter, Playfair_Display } from "next/font/google";
 import { defaultOpenGraph, SITE_DESCRIPTION, SITE_NAME, siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -24,8 +26,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    // suppressHydrationWarning : MOTION_BOOT_SCRIPT pose data-motion sur <html> avant l'hydratation.
+    <html
+      lang="fr"
+      className={`${inter.variable} ${playfair.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
+        <RevealObserver />
+        {children}
+      </body>
     </html>
   );
 }

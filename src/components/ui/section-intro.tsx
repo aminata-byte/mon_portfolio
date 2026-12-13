@@ -13,7 +13,7 @@ export function Eyebrow({ children, tone = "light" }: { children: ReactNode; ton
       )}
     >
       {children}
-      <span aria-hidden="true" className="h-px w-12 bg-gold" />
+      <span aria-hidden="true" data-reveal="line" className="h-px w-12 bg-gold" />
     </p>
   );
 }
@@ -43,12 +43,17 @@ export function SectionIntro({
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <Heading
         id={id}
+        data-reveal="rise"
         className={cx(as === "h1" ? "text-h1" : "text-h2", tone === "dark" && "text-ivory")}
       >
-        {title}
+        {/* Enfant direct masqué par l'animation « rise » (globals.css). */}
+        <span className="block">{title}</span>
       </Heading>
       {intro && (
-        <p className={cx("text-lead", tone === "light" ? "text-ink-muted" : "text-mist")}>
+        <p
+          data-reveal="up"
+          className={cx("text-lead", tone === "light" ? "text-ink-muted" : "text-mist")}
+        >
           {intro}
         </p>
       )}

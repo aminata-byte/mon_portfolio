@@ -17,8 +17,13 @@ export async function ProjectsList() {
   return (
     <div className="flex flex-col gap-16">
       <ul className="grid gap-x-12 gap-y-14 md:grid-cols-2">
-        {main.map((project) => (
-          <li key={project.id}>
+        {main.map((project, index) => (
+          // Deuxième colonne légèrement décalée : les deux projets d'une rangée arrivent en cascade.
+          <li
+            key={project.id}
+            data-reveal="up"
+            className={index % 2 === 1 ? "md:[--reveal-delay:140ms]" : undefined}
+          >
             <ProjectItem project={project} />
           </li>
         ))}
@@ -38,7 +43,7 @@ function OtherProjects({ projects }: { projects: PublicProject[] }) {
       >
         Autres projets
       </h3>
-      <ul className="grid border-t border-ink/15 md:grid-cols-2 md:gap-x-12">
+      <ul data-reveal="stagger" className="grid border-t border-ink/15 md:grid-cols-2 md:gap-x-12">
         {projects.map((project) => (
           <li
             key={project.id}
@@ -47,9 +52,10 @@ function OtherProjects({ projects }: { projects: PublicProject[] }) {
             <div className="flex flex-col gap-1">
               <Link
                 href={`/projets/${project.slug}`}
-                className="font-medium text-ink underline-offset-[6px] hover:underline hover:decoration-gold"
+                className="group flex items-baseline gap-2 font-medium text-ink"
               >
-                {project.title}
+                <span className="link-draw">{project.title}</span>
+                <Arrow />
               </Link>
               <p className="text-sm text-ink-muted">
                 {project.technologies.length > 0
@@ -73,17 +79,19 @@ function OtherProjects({ projects }: { projects: PublicProject[] }) {
 
 function ProjectItem({ project }: { project: PublicProject }) {
   return (
-    <article className="flex h-full flex-col gap-5 border-t border-ink/15 pt-6">
+    <article className="group relative flex h-full flex-col gap-5 border-t border-ink/15 pt-6">
       {project.cover && (
-        <Image
-          src={project.cover.url}
-          alt={project.cover.alt}
-          width={project.cover.width ?? 1200}
-          height={project.cover.height ?? 750}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="aspect-[5/2] w-full border border-ink/10 object-cover object-top"
-          unoptimized
-        />
+        <div data-reveal="image" className="overflow-hidden border border-ink/10">
+          <Image
+            src={project.cover.url}
+            alt={project.cover.alt}
+            width={project.cover.width ?? 1200}
+            height={project.cover.height ?? 750}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="aspect-[5/2] w-full object-cover object-top transition-[scale] duration-700 ease-editorial group-hover:scale-[1.04]"
+            unoptimized
+          />
+        </div>
       )}
 
       {project.categories.length > 0 && (
@@ -93,11 +101,9 @@ function ProjectItem({ project }: { project: PublicProject }) {
       )}
 
       <h3 className="text-h3">
-        <Link
-          href={`/projets/${project.slug}`}
-          className="underline-offset-[6px] transition-colors hover:underline hover:decoration-gold"
-        >
-          {project.title}
+        <Link href={`/projets/${project.slug}`} className="flex items-baseline gap-3">
+          <span className="link-draw">{project.title}</span>
+          <Arrow />
         </Link>
       </h3>
       <p className="text-ink-muted">{project.excerpt}</p>
@@ -124,6 +130,18 @@ function ProjectItem({ project }: { project: PublicProject }) {
         </p>
       )}
     </article>
+  );
+}
+
+/** Flèche qui glisse au survol de la carte ou du lien (décorative). */
+function Arrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="text-gold-deep transition-transform duration-500 ease-editorial group-hover:translate-x-1.5"
+    >
+      →
+    </span>
   );
 }
 

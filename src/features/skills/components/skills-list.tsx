@@ -10,7 +10,7 @@ export async function SkillsList() {
     );
   }
   return (
-    <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-reveal="stagger" className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {groups.map((group) => (
         <section
           key={group.id}

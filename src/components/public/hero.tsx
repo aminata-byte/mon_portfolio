@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
 
@@ -14,7 +15,8 @@ type HeroProps = {
  * Hero (PUB-01) : composition graphique originale, sans photo ni portrait.
  * Seul endroit du site où les courbes sont un motif : un arc fin autour du monogramme
  * et la vague basse qui déborde sur la section suivante (fond ivoire).
- * Mouvement CSS uniquement, joué une fois, neutralisé par prefers-reduced-motion.
+ * Mouvement CSS uniquement, joué une fois (titre dévoilé ligne par ligne, monogramme qui
+ * se pose, tracés), neutralisé par prefers-reduced-motion.
  */
 export function Hero({ eyebrow, lead, availability }: HeroProps) {
   return (
@@ -28,16 +30,22 @@ export function Hero({ eyebrow, lead, availability }: HeroProps) {
         <div className="flex max-w-4xl flex-col gap-8">
           <p className="hero-rise flex items-center gap-4 text-eyebrow font-medium text-gold uppercase [--hero-delay:80ms]">
             {eyebrow}
-            <span aria-hidden="true" className="hidden h-px w-12 shrink-0 bg-gold sm:block" />
+            <span
+              aria-hidden="true"
+              className="hero-grow hidden h-px w-12 shrink-0 bg-gold [--hero-delay:500ms] sm:block"
+            />
           </p>
 
           <h1
             id="titre-accueil"
-            className="hero-rise text-[clamp(2.75rem,1.4rem+4.6vw,4.75rem)] leading-[1.04] tracking-[-0.02em] [--hero-delay:160ms]"
+            className="text-[clamp(2.75rem,1.4rem+4.6vw,4.75rem)] leading-[1.04] tracking-[-0.02em]"
           >
-            Développer avec <em className="text-gold">sens.</em>
-            <br />
-            Créer avec <em className="text-gold">intention.</em>
+            <HeroLine delay="[--hero-delay:160ms]">
+              Développer avec <em className="text-gold">sens.</em>
+            </HeroLine>{" "}
+            <HeroLine delay="[--hero-delay:300ms]">
+              Créer avec <em className="text-gold">intention.</em>
+            </HeroLine>
           </h1>
 
           {lead && (
@@ -46,7 +54,10 @@ export function Hero({ eyebrow, lead, availability }: HeroProps) {
 
           {availability && (
             <p className="hero-rise flex items-center gap-4 text-sm font-medium text-ivory [--hero-delay:300ms]">
-              <span aria-hidden="true" className="h-px w-10 bg-gold" />
+              <span
+                aria-hidden="true"
+                className="hero-grow h-px w-10 bg-gold [--hero-delay:700ms]"
+              />
               {availability}
             </p>
           )}
@@ -71,6 +82,18 @@ export function Hero({ eyebrow, lead, availability }: HeroProps) {
   );
 }
 
+/**
+ * Ligne du titre dévoilée derrière un masque. Le padding bas laisse passer les jambages
+ * (p, g), compensé par une marge négative pour garder l'interlignage.
+ */
+function HeroLine({ delay, children }: { delay: string; children: ReactNode }) {
+  return (
+    <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+      <span className={`hero-line block ${delay}`}>{children}</span>
+    </span>
+  );
+}
+
 /** Monogramme en contour et arc fin : décoratifs, masqués aux technologies d'assistance. */
 function HeroArtwork() {
   return (
@@ -92,7 +115,7 @@ function HeroArtwork() {
           className="hero-draw [--hero-delay:500ms]"
         />
       </svg>
-      <span className="hero-fade font-serif text-[clamp(14rem,20vw,22rem)] leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-gold)_55%,transparent)] [--hero-delay:200ms]">
+      <span className="hero-settle font-serif text-[clamp(14rem,20vw,22rem)] leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-gold)_55%,transparent)] [--hero-delay:200ms]">
         A<span className="italic">D</span>
       </span>
     </div>

@@ -43,8 +43,11 @@ export function ProjectArticle({
             <Eyebrow>
               {project.categories.length > 0 ? project.categories.join(" · ") : "Projet"}
             </Eyebrow>
-            <h1 className="text-h1">{project.title}</h1>
-            <p className="text-lead text-ink-muted">{project.excerpt}</p>
+            {/* En haut de page : animation CSS immédiate, sans attendre l'hydratation. */}
+            <h1 className="hero-rise text-h1 [--hero-delay:80ms]">{project.title}</h1>
+            <p className="hero-rise text-lead text-ink-muted [--hero-delay:200ms]">
+              {project.excerpt}
+            </p>
           </div>
         </div>
       </header>
@@ -60,7 +63,7 @@ export function ProjectArticle({
               sizes="(min-width: 1216px) 1216px, 100vw"
               priority
               unoptimized
-              className="w-full border border-ink/10"
+              className="hero-unveil w-full border border-ink/10 [--hero-delay:300ms]"
             />
           </div>
         </div>
@@ -90,7 +93,11 @@ export function ProjectArticle({
             )}
           </div>
 
-          <aside aria-label="Informations du projet" className="flex flex-col gap-10">
+          <aside
+            aria-label="Informations du projet"
+            data-reveal="up"
+            className="flex flex-col gap-10 [--reveal-delay:150ms]"
+          >
             {project.technologies.length > 0 && (
               <div className="flex flex-col gap-4">
                 <h2 className="border-t border-ink pt-4 font-sans text-eyebrow font-medium uppercase">
@@ -145,7 +152,7 @@ export function ProjectArticle({
 
 function ProjectBlock({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4">
+    <section data-reveal="up" className="flex flex-col gap-4">
       <h2 className="text-h3">{title}</h2>
       <div className="flex flex-col gap-4 text-ink-muted">{children}</div>
     </section>

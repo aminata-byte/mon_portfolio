@@ -45,13 +45,15 @@ export default function Home() {
       </Suspense>
 
       <SectionShell id="a-propos" tone="ivory" eyebrow="À propos" title="Présentation">
-        <Suspense fallback={<SectionLoading />}>
-          <AboutBio />
-        </Suspense>
-        <Suspense fallback={null}>
-          <ResumeDownload variant="button" />
-        </Suspense>
-        <ul className="grid border-t border-ink sm:grid-cols-3">
+        <div data-reveal="up" className="flex flex-col gap-12 lg:gap-16">
+          <Suspense fallback={<SectionLoading />}>
+            <AboutBio />
+          </Suspense>
+          <Suspense fallback={null}>
+            <ResumeDownload variant="button" />
+          </Suspense>
+        </div>
+        <ul data-reveal="stagger" className="grid border-t border-ink sm:grid-cols-3">
           {VALUES.map((value) => (
             <li
               key={value}
@@ -99,10 +101,14 @@ export default function Home() {
 
       <SectionShell id="contact" tone="navy" eyebrow="Contact" title="Échangeons sur votre projet">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <Suspense fallback={<SectionLoading dark />}>
-            <ContactDetails />
-          </Suspense>
-          <ContactForm />
+          <div data-reveal="up">
+            <Suspense fallback={<SectionLoading dark />}>
+              <ContactDetails />
+            </Suspense>
+          </div>
+          <div data-reveal="up" className="[--reveal-delay:150ms]">
+            <ContactForm />
+          </div>
         </div>
       </SectionShell>
     </>
