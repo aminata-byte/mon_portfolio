@@ -1,5 +1,6 @@
 import { SectionEmpty } from "@/components/public/section-shell";
 import { getVisibleSkillGroups } from "../queries";
+import { reveal } from "@/components/motion/reveal-attrs";
 
 /** Compétences par catégorie, en texte : pas de jauges ni de grille de badges. */
 export async function SkillsList() {
@@ -10,7 +11,7 @@ export async function SkillsList() {
     );
   }
   return (
-    <div data-reveal="stagger" className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div {...reveal("stagger")} className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {groups.map((group) => (
         <section
           key={group.id}

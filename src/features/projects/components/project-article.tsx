@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/section-intro";
 import type { PublicProjectDetail } from "../queries";
+import { reveal } from "@/components/motion/reveal-attrs";
 
 /** Découpe un texte brut en paragraphes (lignes vides). Rendu échappé par React. */
 function paragraphs(text: string): string[] {
@@ -95,7 +96,7 @@ export function ProjectArticle({
 
           <aside
             aria-label="Informations du projet"
-            data-reveal="up"
+            {...reveal("up")}
             className="flex flex-col gap-10 [--reveal-delay:150ms]"
           >
             {project.technologies.length > 0 && (
@@ -152,7 +153,7 @@ export function ProjectArticle({
 
 function ProjectBlock({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section data-reveal="up" className="flex flex-col gap-4">
+    <section {...reveal("up")} className="flex flex-col gap-4">
       <h2 className="text-h3">{title}</h2>
       <div className="flex flex-col gap-4 text-ink-muted">{children}</div>
     </section>

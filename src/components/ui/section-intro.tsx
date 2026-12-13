@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/utils/cx";
+import { reveal } from "@/components/motion/reveal-attrs";
 
 type Tone = "light" | "dark";
 
@@ -13,7 +14,7 @@ export function Eyebrow({ children, tone = "light" }: { children: ReactNode; ton
       )}
     >
       {children}
-      <span aria-hidden="true" data-reveal="line" className="h-px w-12 bg-gold" />
+      <span aria-hidden="true" {...reveal("line")} className="h-px w-12 bg-gold" />
     </p>
   );
 }
@@ -43,7 +44,7 @@ export function SectionIntro({
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <Heading
         id={id}
-        data-reveal="rise"
+        {...reveal("rise")}
         className={cx(as === "h1" ? "text-h1" : "text-h2", tone === "dark" && "text-ivory")}
       >
         {/* Enfant direct masqué par l'animation « rise » (globals.css). */}
@@ -51,7 +52,7 @@ export function SectionIntro({
       </Heading>
       {intro && (
         <p
-          data-reveal="up"
+          {...reveal("up")}
           className={cx("text-lead", tone === "light" ? "text-ink-muted" : "text-mist")}
         >
           {intro}

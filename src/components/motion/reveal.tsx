@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * Apparitions au scroll (docs/design/01-direction-artistique.md, § Motion design).
  *
- * Contrat : un élément marqué `data-reveal="up|rise|line|image|stagger"` est masqué
+ * Contrat : un élément marqué `data-reveal` (voir reveal-attrs.ts : up, rise, line, image, stagger) est masqué
  * uniquement quand `<html data-motion>` est posé (script MOTION_BOOT_SCRIPT, sauf si
  * prefers-reduced-motion, voir ./boot.ts). L'observateur ajoute `data-revealed` quand l'élément entre
  * dans la fenêtre, une seule fois ; le CSS (globals.css) joue la transition.

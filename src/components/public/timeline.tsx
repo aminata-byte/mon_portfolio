@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { reveal } from "@/components/motion/reveal-attrs";
 
 export type TimelineEntry = {
   id: string;
@@ -16,7 +17,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }): ReactNode {
       {entries.map((entry) => (
         <li
           key={entry.id}
-          data-reveal="up"
+          {...reveal("up")}
           className="grid gap-3 border-t border-ink/15 py-8 first:border-t-ink md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10"
         >
           <p className="text-sm font-medium text-gold-deep">
