@@ -1,0 +1,229 @@
+// Modèle de données V1 — voir docs/architecture/02-modele-de-donnees.md
+// Règles : dates techniques en UTC, slugs uniques, aucun binaire en base.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  ARCHIVED
+}
+
+// Authentification : gérée par Clerk (ADR-009). Aucune table utilisateur ;
+// le rôle ADMIN est stocké dans les publicMetadata Clerk.
+
+// ---------------------------------------------------------------------------
+// Projets
+// ---------------------------------------------------------------------------
+
+model Project {
+  id            String               @id @default(cuid())
+  title         String
+  slug          String               @unique
+  excerpt       String
+  description   String
+  role          String?
+  context       String?
+  coverImageId  String?
+  coverImage    Media?               @relation("ProjectCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+  demoUrl       String?
+  repositoryUrl String?
+  status        ProjectStatus        @default(DRAFT)
+  featured      Boolean              @default(false)
+  sortOrder     Int                  @default(0)
+  // Requis quand status = PUBLISHED : règle contrôlée par le service.
+  publishedAt   DateTime?
+  technologies  ProjectTechnology[]
+  categories    ProjectCategory[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, sortOrder])
+  @@index([status, featured])
+}
+
+model Category {
+  id        String            @id @default(cuid())
+  name      String
+  slug      String            @unique
+  sortOrder Int               @default(0)
+  projects  ProjectCategory[]
+}
+
+model Technology {
+  id        String              @id @default(cuid())
+  name      String              @unique
+  slug      String              @unique
+  label     String?
+  sortOrder Int                 @default(0)
+  projects  ProjectTechnology[]
+  skills    Skill[]
+}
+
+model ProjectTechnology {
+  projectId    String
+  technologyId String
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  // Restrict : une technologie liée ne peut pas être supprimée silencieusement.
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, technologyId])
+  @@index([technologyId])
+}
+
+model ProjectCategory {
+  projectId  String
+  categoryId String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, categoryId])
+  @@index([categoryId])
+}
+
+// ---------------------------------------------------------------------------
+// Compétences, expériences, formation
+// ---------------------------------------------------------------------------
+
+model SkillGroup {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  sortOrder   Int     @default(0)
+  isVisible   Boolean @default(true)
+  skills      Skill[]
+}
+
+model Skill {
+  id           String      @id @default(cuid())
+  name         String
+  groupId      String
+  group        SkillGroup  @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  technologyId String?
+  technology   Technology? @relation(fields: [technologyId], references: [id], onDelete: SetNull)
+  sortOrder    Int         @default(0)
+  isVisible    Boolean     @default(true)
+
+  @@index([groupId, sortOrder])
+}
+
+model Experience {
+  id           String    @id @default(cuid())
+  organization String
+  role         String
+  location     String?
+  description  String
+  startDate    DateTime  @db.Date
+  // Cohérence isCurrent / endDate contrôlée par le service.
+  endDate      DateTime? @db.Date
+  isCurrent    Boolean   @default(false)
+  sortOrder    Int       @default(0)
+  isPublished  Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([isPublished, startDate])
+}
+
+model Education {
+  id          String    @id @default(cuid())
+  institution String
+  degree      String
+  field       String?
+  description String?
+  startDate   DateTime  @db.Date
+  endDate     DateTime? @db.Date
+  isCurrent   Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished, startDate])
+}
+
+// ---------------------------------------------------------------------------
+// Messages de contact
+// ---------------------------------------------------------------------------
+
+model Message {
+  id         String        @id @default(cuid())
+  name       String
+  email      String
+  subject    String?
+  body       String
+  status     MessageStatus @default(UNREAD)
+  receivedAt DateTime      @default(now())
+  readAt     DateTime?
+  archivedAt DateTime?
+  // Anti-spam minimal : hachage, jamais l'IP brute.
+  ipHash     String?
+
+  @@index([status, receivedAt])
+}
+
+// ---------------------------------------------------------------------------
+// Paramètres, médias, CV
+// ---------------------------------------------------------------------------
+
+// Singleton applicatif : l'application lit et écrit toujours l'id "site".
+model SiteSettings {
+  id             String   @id @default("site")
+  displayName    String
+  tagline        String?
+  shortBio       String?
+  publicEmail    String?
+  // Coordonnées publiques facultatives, affichées dans la section Contact.
+  publicPhone    String?
+  location       String?
+  // Ligne de disponibilité du Hero (vide : ligne masquée).
+  availability   String?
+  // JSON validé côté serveur (schéma Zod) avant écriture.
+  socialLinks    Json     @default("[]")
+  seoTitle       String?
+  seoDescription String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Media {
+  id            String    @id @default(cuid())
+  storageKey    String    @unique
+  url           String
+  mimeType      String
+  sizeBytes     Int
+  width         Int?
+  height        Int?
+  altText       String?
+  projectCovers Project[] @relation("ProjectCover")
+  resumes       Resume[]
+  createdAt     DateTime  @default(now())
+}
+
+model Resume {
+  id               String   @id @default(cuid())
+  mediaId          String
+  media            Media    @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  originalFilename String
+  // Un seul CV actif : règle contrôlée par le service (transaction).
+  isActive         Boolean  @default(false)
+  updatedAt        DateTime @updatedAt
+
+  @@index([isActive])
+}
