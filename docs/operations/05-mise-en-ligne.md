@@ -3,6 +3,25 @@
 Document de travail pour la mise en production du portfolio et du CMS. Les cases se cochent au fur et à mesure.
 Légende : **[A]** action d'Aminata (comptes, paiements, réglages de services) ; **[C]** action dans le code ou le terminal, faite avec l'agent.
 
+## 0. État réel au 2026-12-14 — formule gratuite
+
+La mise en ligne a été faite **sans domaine payant**. Les choix ci-dessous remplacent les recommandations des §1 à §4 tant qu'aucun domaine n'est acheté.
+
+| Élément | Choix retenu |
+|---|---|
+| Adresse | `https://adiane.vercel.app` (`SITE_URL`). L'ancienne adresse `mon-portfolio-alpha-orpin.vercel.app` répond toujours ; canonical, Open Graph et sitemap pointent vers `adiane.vercel.app`. |
+| Code | Dépôt GitHub **public** `aminata-byte/mon_portfolio`, branche `main`. Un push sur `main` déclenche le déploiement Vercel (plan Hobby). |
+| Build | `prisma generate && next build` : le cache Vercel saute le `postinstall`. |
+| Base | Neon (production). Migrations : `prisma migrate deploy` avec l'adresse directe, avant le push du code qui en dépend. |
+| Authentification | Seconde application Clerk « portfolio en ligne », **instance de développement** (`pk_test_` / `sk_test_`) : une instance de production Clerk exige un domaine à soi. Accès par invitation uniquement, connexion Google uniquement. Le proxy et le `ClerkProvider` ne s'appliquent qu'à `/admin` (pas de handshake Clerk sur le site public). |
+| Compte admin | Invitation envoyée depuis le Dashboard Clerk (Users → Invitations), acceptée avec Google ; rôle donné dans le Dashboard (utilisateur → Metadata → Public : `{"role":"ADMIN"}`), équivalent de `pnpm admin:provision`. |
+| Fichiers | Store Vercel Blob `mon-portfolio-blob`, accès **public**, région iad1, relié au projet (`BLOB_READ_WRITE_TOKEN`). Téléversement et retrait d'une couverture vérifiés en production. |
+| Indexation | `SITE_INDEXABLE=false` (robots `Disallow: /`) jusqu'à validation finale. |
+
+Leçon : la page « API keys » de Clerk affiche la clé secrète masquée (`••••`). Copier ce texte masqué donne une valeur de même longueur mais invalide ; le middleware répond alors `x-clerk-auth-reason: unexpected-error` et renvoie vers `/admin/login`. Copier la clé avec le bouton de copie de la section « Secret keys », et sur Vercel supprimer puis recréer la variable plutôt que l'éditer.
+
+Reste à faire : passer `SITE_INDEXABLE=true` puis redéployer ; politique de sauvegarde et procédure d'incident (§3) ; acheter un domaine et passer sur une instance Clerk de production (`pk_live_`) si le site doit durer.
+
 ## 1. Décisions à prendre d'abord
 
 | # | Décision | Options | Recommandation |
