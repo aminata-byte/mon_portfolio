@@ -56,12 +56,23 @@ export function ProjectForm({
 }: ProjectFormProps) {
   const [state, formAction, pending] = useActionState(action, INITIAL);
   const feedbackRef = useRef<HTMLDivElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
+  const removeCoverRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  // État du formulaire au moment du choix de l'image : l'aperçu disparaît après un enregistrement réussi.
+  const [previewFor, setPreviewFor] = useState<ProjectFormState | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const errors = state.status === "error" ? state.fieldErrors : {};
+  const shownPreview =
+    preview && (previewFor === state || state.status === "error") ? preview : null;
 
   useEffect(() => {
     if (state.status !== "idle") feedbackRef.current?.focus();
+    // Après un enregistrement réussi, l'image envoyée ne doit pas être renvoyée au suivant.
+    if (state.status === "success") {
+      if (coverInputRef.current) coverInputRef.current.value = "";
+      if (removeCoverRef.current) removeCoverRef.current.checked = false;
+    }
   }, [state]);
 
   useEffect(
@@ -82,6 +93,7 @@ export function ProjectForm({
       return;
     }
     setPreview(URL.createObjectURL(file));
+    setPreviewFor(state);
   }
 
   // Envoi manuel : l'attribut `action` viderait le formulaire même en cas d'erreur (React 19).
@@ -256,9 +268,9 @@ export function ProjectForm({
             <legend className="mb-5 text-xs font-medium tracking-[0.2em] text-ink-muted uppercase">
               Image de couverture
             </legend>
-            {(preview ?? defaults.cover?.url) && (
+            {(shownPreview ?? defaults.cover?.url) && (
               <Image
-                src={preview ?? defaults.cover?.url ?? ""}
+                src={shownPreview ?? defaults.cover?.url ?? ""}
                 alt=""
                 width={640}
                 height={256}
@@ -272,6 +284,7 @@ export function ProjectForm({
                 <span className="font-normal text-ink-muted"> (facultatif)</span>
               </label>
               <input
+                ref={coverInputRef}
                 id="cover"
                 name="cover"
                 type="file"
@@ -305,7 +318,12 @@ export function ProjectForm({
             />
             {defaults.cover && (
               <label className="flex items-center gap-3 text-sm text-ink">
-                <input type="checkbox" name="removeCover" className="size-4 accent-navy" />
+                <input
+                  ref={removeCoverRef}
+                  type="checkbox"
+                  name="removeCover"
+                  className="size-4 accent-navy"
+                />
                 Retirer l&apos;image actuelle
               </label>
             )}

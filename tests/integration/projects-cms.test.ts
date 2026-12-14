@@ -115,6 +115,43 @@ describe.skipIf(!hasDb)("projets (CMS)", async () => {
     expect(await prisma.media.count({ where: { url: oldUrl } })).toBe(0);
   });
 
+  it("retire la couverture même si un fichier est encore sélectionné", async () => {
+    const before = await prisma.project.findUniqueOrThrow({
+      where: { slug: `${PREFIX}renomme` },
+      include: { coverImage: true },
+    });
+    const oldUrl = before.coverImage?.url ?? "";
+    const mediaBefore = await prisma.media.count();
+
+    const form = new FormData();
+    for (const [key, value] of Object.entries({
+      title: "Projet de test CMS",
+      slug: `${PREFIX}renomme`,
+      excerpt: "Résumé de test assez long.",
+      description: "Description de test assez longue.",
+      sortOrder: "5",
+      removeCover: "on",
+    }))
+      form.append(key, value);
+    const parsed = parseProjectForm(form);
+    if (!parsed.success) throw new Error(JSON.stringify(parsed.fieldErrors));
+
+    await service.updateProject(before.id, parsed.data, pngFile("encore-la.png"));
+
+    const after = await prisma.project.findUniqueOrThrow({ where: { id: before.id } });
+    expect(after.coverImageId).toBeNull();
+    expect(existsSync(localPath(oldUrl))).toBe(false);
+    // Aucun nouveau fichier enregistré.
+    expect(await prisma.media.count()).toBe(mediaBefore - 1);
+
+    // Remet une couverture pour le test suivant.
+    await service.updateProject(
+      before.id,
+      input({ slug: `${PREFIX}renomme` }),
+      pngFile("retour.png"),
+    );
+  });
+
   it("publie (publishedAt fixé une fois), dépublie, puis supprime avec son fichier", async () => {
     const { id } = await prisma.project.findUniqueOrThrow({
       where: { slug: `${PREFIX}renomme` },

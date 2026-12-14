@@ -131,9 +131,11 @@ export async function updateProject(
   });
   if (!current) throw new ProjectNotFoundError();
 
-  const newCoverId = cover
-    ? await saveImage(cover, input.coverAlt || input.title, "projets")
-    : null;
+  // « Retirer l'image actuelle » l'emporte sur un fichier encore sélectionné dans le formulaire.
+  const newCoverId =
+    cover && !input.removeCover
+      ? await saveImage(cover, input.coverAlt || input.title, "projets")
+      : null;
   const coverImageId = newCoverId ?? (input.removeCover ? null : current.coverImageId);
 
   try {
