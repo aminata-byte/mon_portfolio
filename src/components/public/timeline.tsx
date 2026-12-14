@@ -11,24 +11,26 @@ export type TimelineEntry = {
   body?: string | null;
 };
 
-/** Liste chronologique (plus récent d'abord) : période à gauche, contenu à droite. */
+/**
+ * Liste chronologique (plus récent d'abord), pensée pour une demi-colonne :
+ * période au-dessus du titre, filet doré qui se trace à l'apparition.
+ */
 export function Timeline({ entries }: { entries: TimelineEntry[] }): ReactNode {
   return (
-    <ol className="flex flex-col">
+    <ol className="flex flex-col border-t border-ink">
       {entries.map((entry) => (
         <li
           key={entry.id}
           {...reveal("up")}
-          className="grid gap-3 border-t border-ink/15 py-8 first:border-t-ink md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10"
+          className="flex flex-col gap-2 border-b border-ink/15 py-7"
         >
-          <p className="text-sm font-medium text-gold-deep">
+          <p className="flex items-center gap-3 text-sm font-medium text-gold-deep">
+            <span aria-hidden="true" {...reveal("line")} className="h-px w-6 bg-gold" />
             {entry.dateTime ? <time dateTime={entry.dateTime}>{entry.period}</time> : entry.period}
           </p>
-          <div className="flex max-w-2xl flex-col gap-2">
-            <h3 className="text-h3">{entry.title}</h3>
-            <p className="text-sm font-medium text-ink-muted">{entry.subtitle}</p>
-            {entry.body && <p className="mt-2 whitespace-pre-line text-ink-muted">{entry.body}</p>}
-          </div>
+          <h3 className="text-h3">{entry.title}</h3>
+          <p className="text-sm font-medium text-ink-muted">{entry.subtitle}</p>
+          {entry.body && <p className="mt-2 whitespace-pre-line text-ink-muted">{entry.body}</p>}
         </li>
       ))}
     </ol>

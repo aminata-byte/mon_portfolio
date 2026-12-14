@@ -30,6 +30,12 @@ Playfair Display (titres, italique pour l'accent), Inter (texte). Échelle fluid
 - `container-page` : largeur max 76rem, marges latérales fluides (20 → 48 px).
 - `py-section` : rythme vertical des sections (64 → 120 px).
 - Sections alternées ivoire / navy / beige ; grille 5/7 colonnes à partir de `lg`. Aucune courbe hors du Hero (PUB-01).
+- Direction « éditorial enrichi » (validée le 2026-12-14) :
+  - chaque section porte un grand numéro serif en contour (01 → 06, `SectionNumber`, décoratif et `aria-hidden`) ;
+  - mise en page `split` (en-tête collant à gauche sur 4 colonnes, contenu sur 8) ou `stack` ;
+  - Expériences et Formation partagent une même bande, sur deux colonnes ;
+  - projets mis en avant avec capture : grandes rangées image + texte qui alternent de côté ; sans capture : colonnes de texte numérotées ;
+  - le Hero se termine par une bande de repères factuels (Basée à, Formation, Recherche), issue des seules données publiées, sur une trame de filets verticaux.
 
 ## Interaction et accessibilité
 - Focus visible : contour ink sur fond clair, doré dans les zones `.on-dark`.

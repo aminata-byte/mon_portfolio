@@ -2,31 +2,35 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
 
+export type HeroFact = { label: string; value: string };
+
 type HeroProps = {
   /** Nom et intitulé validés (CV), ex. « Aminata Diane · Développeuse web junior ». */
   eyebrow: string;
   /** Proposition de valeur : une phrase courte (CMS, À propos). */
   lead?: string | null;
-  /** Disponibilité recherchée (CMS, À propos), affichée sous la proposition de valeur. */
-  availability?: string | null;
+  /** Repères factuels (localisation, formation, recherche) : données publiées uniquement. */
+  facts?: HeroFact[];
 };
 
 /**
  * Hero (PUB-01) : composition graphique originale, sans photo ni portrait.
- * Seul endroit du site où les courbes sont un motif : un arc fin autour du monogramme
- * et la vague basse qui déborde sur la section suivante (fond ivoire).
+ * Seul endroit du site où les courbes sont un motif : cercles et arc autour du monogramme,
+ * vague basse qui déborde sur la section suivante (fond ivoire). Trame verticale très fine
+ * en fond, bande de repères factuels en bas.
  * Mouvement CSS uniquement, joué une fois (titre dévoilé ligne par ligne, monogramme qui
  * se pose, tracés), neutralisé par prefers-reduced-motion.
  */
-export function Hero({ eyebrow, lead, availability }: HeroProps) {
+export function Hero({ eyebrow, lead, facts = [] }: HeroProps) {
   return (
     <section
       aria-labelledby="titre-accueil"
       className="on-dark relative isolate overflow-hidden bg-navy text-ivory"
     >
+      <HeroGrid />
       <HeroArtwork />
 
-      <div className="container-page relative pt-12 pb-[clamp(7rem,4rem+10vw,11rem)] sm:pt-16 lg:pt-20">
+      <div className="container-page relative pt-14 pb-[clamp(7rem,4rem+10vw,11rem)] sm:pt-20 lg:pt-24">
         <div className="flex max-w-4xl flex-col gap-8">
           <p className="hero-rise flex items-center gap-4 text-eyebrow font-medium text-gold uppercase [--hero-delay:80ms]">
             {eyebrow}
@@ -38,7 +42,7 @@ export function Hero({ eyebrow, lead, availability }: HeroProps) {
 
           <h1
             id="titre-accueil"
-            className="text-[clamp(2.75rem,1.4rem+4.6vw,4.75rem)] leading-[1.04] tracking-[-0.02em]"
+            className="text-[clamp(2.9rem,1.3rem+5.4vw,5.75rem)] leading-[1.02] tracking-[-0.025em]"
           >
             <HeroLine delay="[--hero-delay:160ms]">
               Développer avec <em className="text-gold">sens.</em>
@@ -49,20 +53,10 @@ export function Hero({ eyebrow, lead, availability }: HeroProps) {
           </h1>
 
           {lead && (
-            <p className="hero-rise max-w-xl text-lead text-mist [--hero-delay:260ms]">{lead}</p>
+            <p className="hero-rise max-w-xl text-lead text-mist [--hero-delay:420ms]">{lead}</p>
           )}
 
-          {availability && (
-            <p className="hero-rise flex items-center gap-4 text-sm font-medium text-ivory [--hero-delay:300ms]">
-              <span
-                aria-hidden="true"
-                className="hero-grow h-px w-10 bg-gold [--hero-delay:700ms]"
-              />
-              {availability}
-            </p>
-          )}
-
-          <div className="hero-rise flex flex-wrap items-center gap-x-8 gap-y-4 [--hero-delay:340ms]">
+          <div className="hero-rise flex flex-wrap items-center gap-x-8 gap-y-4 [--hero-delay:520ms]">
             <ButtonLink href="/#projets" variant="accent">
               Découvrir mes projets
             </ButtonLink>
@@ -70,15 +64,41 @@ export function Hero({ eyebrow, lead, availability }: HeroProps) {
               Me contacter
             </TextLink>
           </div>
-
-          <p className="hero-rise text-eyebrow font-medium text-mist uppercase [--hero-delay:420ms]">
-            Rigueur · Créativité · Intégrité
-          </p>
         </div>
+
+        {facts.length > 0 && (
+          <dl className="hero-rise mt-14 grid max-w-5xl border-t border-ivory/15 [--hero-delay:680ms] sm:grid-cols-3 lg:mt-20">
+            {facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="flex flex-col gap-1.5 border-b border-ivory/10 py-5 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <dt className="text-eyebrow font-medium text-gold uppercase">{fact.label}</dt>
+                <dd className="text-sm text-ivory">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
 
       <HeroWave />
     </section>
+  );
+}
+
+/** Trame de filets verticaux très discrets, alignée sur les colonnes de la page. */
+function HeroGrid() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
+      <div className="container-page grid h-full grid-cols-4 lg:grid-cols-6">
+        {Array.from({ length: 6 }, (_, index) => (
+          <span
+            key={index}
+            className="hero-fade border-l border-ivory/[0.05] last:border-r max-lg:[&:nth-child(n+5)]:hidden [--hero-delay:100ms]"
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -107,6 +127,16 @@ function HeroArtwork() {
         fill="none"
       >
         <circle cx="200" cy="200" r="196" stroke="currentColor" strokeOpacity="0.18" />
+        <circle cx="200" cy="200" r="150" stroke="currentColor" strokeOpacity="0.1" />
+        <line x1="200" y1="0" x2="200" y2="400" stroke="currentColor" strokeOpacity="0.08" />
+        <line x1="0" y1="200" x2="400" y2="200" stroke="currentColor" strokeOpacity="0.08" />
+        <circle
+          cx="300"
+          cy="46"
+          r="3.5"
+          fill="currentColor"
+          className="hero-fade [--hero-delay:1300ms]"
+        />
         <path
           d="M 32 284 A 180 180 0 0 1 300 46"
           stroke="currentColor"

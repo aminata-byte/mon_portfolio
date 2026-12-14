@@ -119,9 +119,14 @@ describe.skipIf(!hasDb)("expériences et formations (CMS)", async () => {
     });
     await education.setEducationPublished(certification.id, true);
     await education.setEducationPublished(degree.id, true);
-    const ids = (await getPublishedEducation()).map((item) => item.id);
+    const items = await getPublishedEducation();
+    const ids = items.map((item) => item.id);
     // Même plus ancien, le diplôme passe avant la certification.
     expect(ids.indexOf(degree.id)).toBeLessThan(ids.indexOf(certification.id));
-    expect(ids.at(-1)).toBe(certification.id);
+    // Indépendant des données déjà présentes : aucun diplôme après une certification.
+    const firstCertification = items.findIndex((item) => item.kind === "CERTIFICATION");
+    expect(items.slice(firstCertification).every((item) => item.kind === "CERTIFICATION")).toBe(
+      true,
+    );
   });
 });
