@@ -1,7 +1,8 @@
 // TEMPORAIRE (diagnostic REL-01) : à supprimer. N'expose jamais la clé, seulement son état.
-export const dynamic = "force-dynamic";
+import { connection } from "next/server";
 
 export async function GET() {
+  await connection();
   const key = process.env.CLERK_SECRET_KEY ?? "";
   const pk = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
   let apiStatus = 0;
