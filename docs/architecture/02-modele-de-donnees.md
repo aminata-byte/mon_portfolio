@@ -16,7 +16,7 @@ PostgreSQL via Neon, Prisma comme ORM. Les contenus publics disposent d'un statu
 | SkillGroup | Groupe de compétences | id, name, description optionnelle, sortOrder, isVisible |
 | Skill | Compétence affichée | id, name, groupId, technologyId optionnel, sortOrder, isVisible |
 | Experience | Expérience | id, organization, role, location optionnelle, description, startDate, endDate nullable, isCurrent, sortOrder, isPublished |
-| Education | Formation | id, institution, degree, field, description, startDate, endDate nullable, isCurrent, sortOrder, isPublished |
+| Education | Formation ou certification | id, kind (DEGREE, CERTIFICATION), institution, degree, field, description, startDate nullable, endDate nullable, isCurrent, sortOrder, isPublished |
 | Message | Contact entrant | id, name, email, subject nullable, body, status, receivedAt, readAt nullable, archivedAt nullable, antiSpam metadata minimale |
 | SiteSettings | Paramètres globaux | id singleton, displayName, tagline (accroche du Hero), availability nullable (disponibilité du Hero, vide = masquée), shortBio, publicEmail, publicPhone nullable, location nullable, socialLinks JSON validé, seoTitle, seoDescription, updatedAt |
 | Media | Métadonnées fichier | id, storageKey, url, mimeType, sizeBytes, width/height nullable, altText, createdAt |
@@ -43,6 +43,7 @@ erDiagram
 - `User.role`: `ADMIN` en V1.
 - `Project.publishedAt` requis quand le statut est `PUBLISHED`.
 - `Experience.endDate` et `Education.endDate` nullables pour les éléments en cours ; cohérence entre `isCurrent` et `endDate` contrôlée par service.
+- `Education.kind` (migration `education_certification`, 2026-12-14) : un diplôme exige un début (validation du CMS) ; une certification n'a qu'une date d'obtention facultative, stockée dans `startDate`. Le site affiche les diplômes puis les certifications.
 - Slugs normalisés et uniques.
 - Suppression d'une technologie liée : empêcher ou retirer proprement les relations, sans supprimer silencieusement les projets.
 - `SiteSettings` : singleton applicatif, avec contrainte ou stratégie garantissant un seul enregistrement.

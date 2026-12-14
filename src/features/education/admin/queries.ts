@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 
 const SELECT = {
   id: true,
+  kind: true,
   degree: true,
   field: true,
   institution: true,
@@ -14,10 +15,14 @@ const SELECT = {
   updatedAt: true,
 } as const;
 
-/** Toutes les formations, publiées ou non, dans l'ordre du site (plus récente d'abord). */
+/** Toutes les formations, publiées ou non, dans l'ordre du site (diplômes puis certifications). */
 export async function listEducationForAdmin() {
   return prisma.education.findMany({
-    orderBy: [{ startDate: "desc" }, { sortOrder: "asc" }],
+    orderBy: [
+      { kind: "asc" },
+      { startDate: { sort: "desc", nulls: "last" } },
+      { sortOrder: "asc" },
+    ],
     select: SELECT,
   });
 }

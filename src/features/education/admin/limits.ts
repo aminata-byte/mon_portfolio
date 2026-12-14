@@ -9,5 +9,9 @@ export const EDUCATION_LIMITS = {
   description: { max: 4000 },
 } as const;
 
+/** Nature d'une entrée de formation (enum Prisma EducationKind). */
+export const EDUCATION_KINDS = ["DEGREE", "CERTIFICATION"] as const;
+export type EducationKind = (typeof EDUCATION_KINDS)[number];
+
 export type EducationField = "degree" | "field" | "institution" | "description" | PeriodField;
 export type EducationFormState = AdminFormState<EducationField>;

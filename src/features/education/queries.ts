@@ -5,16 +5,17 @@ import { CACHE_TAGS } from "@/lib/cache/tags";
 
 export type PublicEducation = {
   id: string;
+  kind: "DEGREE" | "CERTIFICATION";
   institution: string;
   degree: string;
   field: string | null;
   description: string | null;
-  startDate: Date;
+  startDate: Date | null;
   endDate: Date | null;
   isCurrent: boolean;
 };
 
-/** Formations publiées, ordre chronologique inverse. */
+/** Formations publiées : diplômes (plus récent d'abord), puis certifications. */
 export async function getPublishedEducation(): Promise<PublicEducation[]> {
   "use cache";
   cacheLife("hours");
@@ -22,9 +23,14 @@ export async function getPublishedEducation(): Promise<PublicEducation[]> {
 
   return prisma.education.findMany({
     where: { isPublished: true },
-    orderBy: [{ startDate: "desc" }, { sortOrder: "asc" }],
+    orderBy: [
+      { kind: "asc" },
+      { startDate: { sort: "desc", nulls: "last" } },
+      { sortOrder: "asc" },
+    ],
     select: {
       id: true,
+      kind: true,
       institution: true,
       degree: true,
       field: true,

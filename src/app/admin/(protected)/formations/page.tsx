@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { setEducationPublishedAction } from "@/features/education/admin/actions";
 import { listEducationForAdmin } from "@/features/education/admin/queries";
 import { requireAdmin } from "@/lib/auth/admin";
-import { formatPeriod } from "@/lib/utils/dates";
+import { educationPeriod, educationTitle } from "@/features/education/display";
 
 export const metadata: Metadata = {
   title: "Formations — Administration",
@@ -19,7 +19,7 @@ export default function EducationPage({ searchParams }: PageProps<"/admin/format
       <AdminPageHeader
         eyebrow="Contenus"
         title="Formations"
-        description="Section « Parcours académique » du site, de la plus récente à la plus ancienne."
+        description="Section « Parcours académique » du site : diplômes du plus récent au plus ancien, puis certifications."
         actions={<ButtonLink href="/admin/formations/nouvelle">Nouvelle formation</ButtonLink>}
       />
       <Suspense
@@ -52,12 +52,9 @@ async function EducationList({
         <EntryList
           entries={items.map((item) => ({
             id: item.id,
-            title: item.field ? `${item.degree} en ${item.field}` : item.degree,
+            title: educationTitle(item),
             subtitle: item.institution,
-            period: formatPeriod(
-              { start: item.startDate, end: item.endDate, isCurrent: item.isCurrent },
-              "year",
-            ),
+            period: educationPeriod(item).label,
             isPublished: item.isPublished,
             editHref: `/admin/formations/${item.id}`,
             publishAction: setEducationPublishedAction.bind(null, item.id),

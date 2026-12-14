@@ -12,6 +12,7 @@ import {
 } from "@/features/education/admin/actions";
 import { EducationForm } from "@/features/education/admin/components/education-form";
 import { getEducationForEdit } from "@/features/education/admin/queries";
+import { educationTitle } from "@/features/education/display";
 import { toMonthValue } from "@/features/periods/schema";
 import { requireAdmin } from "@/lib/auth/admin";
 import { formatDateTime } from "@/lib/utils/dates";
@@ -52,8 +53,8 @@ async function EditEducation({ params, searchParams }: PageProps<"/admin/formati
   return (
     <>
       <AdminPageHeader
-        eyebrow={`Formation · ${item.isPublished ? "Publiée" : "Non publiée"}`}
-        title={item.field ? `${item.degree} en ${item.field}` : item.degree}
+        eyebrow={`${item.kind === "CERTIFICATION" ? "Certification" : "Formation"} · ${item.isPublished ? "Publiée" : "Non publiée"}`}
+        title={educationTitle(item)}
         description={
           <>
             {item.institution} · modifiée le{" "}
@@ -81,6 +82,7 @@ async function EditEducation({ params, searchParams }: PageProps<"/admin/formati
       <EducationForm
         action={updateEducationAction.bind(null, item.id)}
         defaults={{
+          kind: item.kind,
           degree: item.degree,
           field: item.field ?? "",
           institution: item.institution,

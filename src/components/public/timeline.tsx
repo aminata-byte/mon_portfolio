@@ -4,7 +4,8 @@ import { reveal } from "@/components/motion/reveal-attrs";
 export type TimelineEntry = {
   id: string;
   period: string;
-  dateTime: string;
+  /** Absent (null) : période sans date, affichée en texte simple. */
+  dateTime: string | null;
   title: string;
   subtitle: string;
   body?: string | null;
@@ -21,7 +22,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }): ReactNode {
           className="grid gap-3 border-t border-ink/15 py-8 first:border-t-ink md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10"
         >
           <p className="text-sm font-medium text-gold-deep">
-            <time dateTime={entry.dateTime}>{entry.period}</time>
+            {entry.dateTime ? <time dateTime={entry.dateTime}>{entry.period}</time> : entry.period}
           </p>
           <div className="flex max-w-2xl flex-col gap-2">
             <h3 className="text-h3">{entry.title}</h3>

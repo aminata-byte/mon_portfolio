@@ -265,6 +265,7 @@ export const experiences = [
 
 export const education = [
   {
+    kind: "DEGREE",
     institution: "Institut Supérieur d'Informatique (ISI), Dakar",
     degree: "Licence 3",
     field: "Génie Logiciel",
@@ -275,11 +276,22 @@ export const education = [
   },
   {
     // Ajouté par Aminata le 2026-12-14 (absent du CV d'origine).
+    kind: "DEGREE",
     institution: "Lycée Sambou Oumani Touré, Médina Sabakh (Kaolack)",
     degree: "Baccalauréat série S2",
     field: null,
     startDate: "2022-01-01",
     endDate: "2023-01-01",
+    description: null,
+  },
+  {
+    // Certification citée dans le CV ; année non communiquée (validé par Aminata le 2026-12-14).
+    kind: "CERTIFICATION",
+    institution: "Cisco Networking Academy",
+    degree: "Python Essentials",
+    field: null,
+    startDate: null,
+    endDate: null,
     description: null,
   },
 ] as const;

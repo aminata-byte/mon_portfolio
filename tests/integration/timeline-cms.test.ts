@@ -67,6 +67,7 @@ describe.skipIf(!hasDb)("expériences et formations (CMS)", async () => {
 
   it("gère une formation de la même façon", async () => {
     const { id } = await education.createEducation({
+      kind: "DEGREE",
       degree: "Diplôme de test",
       field: null,
       institution: MARK,
@@ -83,6 +84,7 @@ describe.skipIf(!hasDb)("expériences et formations (CMS)", async () => {
     await education.deleteEducation(id);
     await expect(
       education.updateEducation(id, {
+        kind: "DEGREE",
         degree: "x",
         field: null,
         institution: MARK,
@@ -92,5 +94,34 @@ describe.skipIf(!hasDb)("expériences et formations (CMS)", async () => {
         isCurrent: true,
       }),
     ).rejects.toBeInstanceOf(education.EducationNotFoundError);
+  });
+
+  it("place une certification sans date après les diplômes", async () => {
+    const certification = await education.createEducation({
+      kind: "CERTIFICATION",
+      degree: "Certification de test",
+      field: null,
+      institution: MARK,
+      description: null,
+      startDate: null,
+      endDate: null,
+      isCurrent: false,
+    });
+    const degree = await education.createEducation({
+      kind: "DEGREE",
+      degree: "Diplôme ancien de test",
+      field: null,
+      institution: MARK,
+      description: null,
+      startDate: utc(1990, 1),
+      endDate: utc(1991, 1),
+      isCurrent: false,
+    });
+    await education.setEducationPublished(certification.id, true);
+    await education.setEducationPublished(degree.id, true);
+    const ids = (await getPublishedEducation()).map((item) => item.id);
+    // Même plus ancien, le diplôme passe avant la certification.
+    expect(ids.indexOf(degree.id)).toBeLessThan(ids.indexOf(certification.id));
+    expect(ids.at(-1)).toBe(certification.id);
   });
 });

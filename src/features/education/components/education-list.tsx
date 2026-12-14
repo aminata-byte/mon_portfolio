@@ -1,9 +1,9 @@
 import { SectionEmpty } from "@/components/public/section-shell";
 import { Timeline } from "@/components/public/timeline";
-import { formatPeriod, toDateTimeAttr } from "@/lib/utils/dates";
+import { educationPeriod, educationTitle } from "../display";
 import { getPublishedEducation } from "../queries";
 
-/** Les formations sont affichées à l'année (le CV ne donne pas les mois). */
+/** Diplômes à l'année (le CV ne donne pas les mois), puis certifications. */
 export async function EducationList() {
   const items = await getPublishedEducation();
   if (items.length === 0) {
@@ -11,17 +11,17 @@ export async function EducationList() {
   }
   return (
     <Timeline
-      entries={items.map((item) => ({
-        id: item.id,
-        period: formatPeriod(
-          { start: item.startDate, end: item.endDate, isCurrent: item.isCurrent },
-          "year",
-        ),
-        dateTime: toDateTimeAttr(item.startDate, "year"),
-        title: item.field ? `${item.degree} en ${item.field}` : item.degree,
-        subtitle: item.institution,
-        body: item.description,
-      }))}
+      entries={items.map((item) => {
+        const period = educationPeriod(item);
+        return {
+          id: item.id,
+          period: period.label,
+          dateTime: period.dateTime,
+          title: educationTitle(item),
+          subtitle: item.institution,
+          body: item.description,
+        };
+      })}
     />
   );
 }

@@ -26,7 +26,8 @@ export function toMonthValue(date: Date | null): string {
   return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
-const monthField = (label: string) =>
+/** Mois facultatif (AAAA-MM) : chaîne vide → null, valeur invalide → erreur. */
+export const monthField = (label: string) =>
   z
     .string()
     .trim()

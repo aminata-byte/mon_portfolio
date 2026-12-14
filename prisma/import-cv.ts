@@ -182,12 +182,13 @@ async function main(): Promise<void> {
 
       for (const [index, item] of education.entries()) {
         const data = {
+          kind: item.kind,
           institution: item.institution,
           degree: item.degree,
           field: item.field,
           description: item.description,
-          startDate: new Date(item.startDate),
-          endDate: new Date(item.endDate),
+          startDate: item.startDate ? new Date(item.startDate) : null,
+          endDate: item.endDate ? new Date(item.endDate) : null,
           isCurrent: false,
           sortOrder: index,
         };
