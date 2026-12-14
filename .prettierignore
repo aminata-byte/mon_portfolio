@@ -9,3 +9,6 @@ reference-images
 tests/e2e/.state
 test-results
 playwright-report
+
+# CV : mise en page A4 ajustée au millimètre, les espaces entre éléments en ligne comptent.
+/scripts/cv/cv.html

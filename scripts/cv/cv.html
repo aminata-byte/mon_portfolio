@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aminata DIANE — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=block" rel="stylesheet">
+<style>
+  /* Couleurs du portfolio (src/app/globals.css) */
+  :root {
+    --navy: #101d32;
+    --ink: #172235;
+    --ink-muted: #4a5466;
+    --gold: #b89a62;
+    --gold-deep: #7d5f2e;
+    --ivory: #faf9f6;
+    --beige: #ebe3d5;
+    --mist: #c9cfd8;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; }
+  body {
+    font-family: "Inter", sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.34;
+    color: var(--ink);
+    background: var(--ivory);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, .title { font-variant-numeric: lining-nums; }
+
+  /* En-tête bleu nuit */
+  header {
+    background: var(--navy);
+    color: var(--ivory);
+    padding: 7mm 14mm 4.5mm;
+    position: relative;
+  }
+  .monogram {
+    position: absolute;
+    right: 15mm;
+    top: 7mm;
+    font-family: "Playfair Display", serif;
+    font-size: 44pt;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 0.6px rgba(184, 154, 98, 0.7);
+  }
+  .monogram i { font-style: italic; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    font-size: 7.4pt;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .eyebrow::after { content: ""; width: 12mm; height: 0.6px; background: var(--gold); }
+  h1 {
+    margin-top: 0;
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: 26pt;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  h1 em { color: var(--gold); }
+  .title {
+    margin-top: 1mm;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--mist);
+  }
+  .contact {
+    margin-top: 4mm;
+    padding-top: 2.5mm;
+    border-top: 0.6px solid rgba(250, 249, 246, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 4.5mm;
+    font-size: 7.9pt;
+    color: var(--ivory);
+  }
+  .contact span::before { content: "—"; color: var(--gold); margin-right: 2mm; }
+  .contact span:first-child::before { content: none; margin: 0; }
+
+  main { padding: 4mm 14mm 0; }
+
+  .summary {
+    border-left: 2px solid var(--gold);
+    padding: 0.5mm 0 0.5mm 4mm;
+    color: var(--ink-muted);
+    font-size: 8.6pt;
+  }
+
+  section { margin-top: 3mm; }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 2.5mm;
+    padding-bottom: 1.2mm;
+    margin-bottom: 1.8mm;
+    border-bottom: 0.8px solid var(--ink);
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: 12pt;
+    color: var(--ink);
+  }
+  h2 .num {
+    font-family: "Inter", sans-serif;
+    font-size: 7.6pt;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--gold-deep);
+  }
+
+  .skills { color: var(--ink-muted); }
+  .skills b { color: var(--ink); font-weight: 500; }
+  .sep { color: var(--gold); margin: 0 1.6mm; }
+
+  /* Entrée : période à gauche, contenu à droite, comme la timeline du portfolio */
+  .entry {
+    display: grid;
+    grid-template-columns: 27mm 1fr;
+    gap: 0 4mm;
+    padding: 0.9mm 0;
+  }
+  .entry + .entry { border-top: 0.5px solid rgba(23, 34, 53, 0.14); }
+  .period { white-space: nowrap; font-size: 7.8pt; font-weight: 500; color: var(--gold-deep); padding-top: 0.6mm; }
+  .entry h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 10.2pt;
+    line-height: 1.25;
+  }
+  .org { font-size: 8.1pt; font-weight: 500; color: var(--ink-muted); margin-top: 0.4mm; }
+  .entry p, .entry li { color: var(--ink-muted); }
+  .entry p { margin-top: 0.6mm; }
+  ul.dash { list-style: none; margin-top: 0.4mm; }
+  ul.dash li { position: relative; padding-left: 4mm; margin-top: 0.3mm; }
+  ul.dash li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2.1mm;
+    width: 2mm;
+    height: 0.6px;
+    background: var(--gold);
+  }
+  ul.dash li b { color: var(--ink); font-weight: 500; }
+  .tech { font-size: 7.9pt; color: var(--gold-deep); }
+  .links { font-size: 7.9pt; margin-top: 0.4mm; color: var(--ink-muted); }
+  .links a, a.u { border-bottom: 0.6px solid var(--gold); }
+  .tag { font-style: italic; font-weight: 400; font-family: "Inter", sans-serif; font-size: 8.3pt; color: var(--ink-muted); }
+
+  .others {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 0 8mm;
+    list-style: none;
+    margin-top: 1mm;
+  }
+  .others li {
+    padding: 0.55mm 0;
+    border-bottom: 0.5px solid rgba(23, 34, 53, 0.12);
+    color: var(--ink);
+  }
+  .others li small { color: var(--ink-muted); font-size: 7.8pt; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
+  .lang b { font-weight: 500; }
+
+  footer {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 8mm;
+    background: var(--navy);
+    color: var(--mist);
+    font-size: 7.4pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15mm;
+  }
+  footer b { color: var(--gold); font-weight: 500; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="monogram" aria-hidden="true">A<i>D</i></div>
+    <h1>Aminata <em>DIANE</em></h1>
+    <p class="title">Développeuse Web Junior · Licence en Génie Logiciel</p>
+    <p class="contact">
+      <span>Dakar, Sénégal</span>
+      <span><a href="tel:+221779929209">+221 77 992 92 09</a></span>
+      <span><a href="mailto:aminatadiane175@gmail.com">aminatadiane175@gmail.com</a></span>
+      <span><a href="https://adiane.vercel.app">adiane.vercel.app</a></span>
+      <span><a href="https://www.linkedin.com/in/aminata-diane-57b4b8327/">LinkedIn</a></span>
+      <span><a href="https://github.com/aminata-byte">GitHub</a></span>
+    </p>
+  </header>
+
+  <main>
+    <p class="summary">
+      Jeune diplômée en Licence Génie Logiciel de l'Institut Supérieur d'Informatique (ISI, Dakar), combinant rigueur
+      académique et curiosité technique. Certifiée Python Essentials par la CISCO Networking Academy, maîtrisant les bases
+      de données SQL ainsi que les technologies web (PHP, HTML, CSS, React). À la recherche d'un stage ou d'une alternance
+      en développement web pour renforcer mes compétences dans un environnement professionnel stimulant.
+    </p>
+
+    <section>
+      <h2><span class="num">01</span>Domaines de compétence</h2>
+      <p class="skills">
+        <b>Développement Web</b> (PHP, HTML5, CSS3, JavaScript)<span class="sep">·</span><b>React.js</b> (débutante)<span class="sep">·</span><b>Spring Boot</b> (débutante)<span class="sep">·</span><b>UML</b><span class="sep">·</span><b>SQL</b> (MySQL)<span class="sep">·</span><b>Git / GitHub</b><span class="sep">·</span><b>Apache</b><span class="sep">·</span><b>WordPress</b><span class="sep">·</span>Notions d'<b>Agile / Kanban</b><span class="sep">·</span><b>Python</b> (certifiée Cisco)
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>Expérience professionnelle</h2>
+      <div class="entry">
+        <p class="period">09/2025 – 12/2025</p>
+        <div>
+          <h3>Développeuse Web Fullstack (Stagiaire)</h3>
+          <p class="org">Volkeno · Dakar, Sénégal</p>
+          <p>Participation à plusieurs projets web en équipe :</p>
+          <ul class="dash">
+            <li><b>MoneyWise</b> — Application de gestion financière développée en groupe. <span class="tech">React.js, PostgreSQL, Tailwind CSS</span></li>
+            <li><b>EasyCompta</b> (en cours) — Application de comptabilité simplifiée pour petites entreprises. <span class="tech">React.js, Tailwind CSS, PostgreSQL, Django</span></li>
+            <li><b>Red Product</b> — Plateforme de location d'hôtels. <span class="tech">React.js, Tailwind CSS, Laravel</span></li>
+            <li>Contribution à la conception d'interfaces dynamiques, à la gestion des bases de données et à l'intégration d'API.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>Formation</h2>
+      <div class="entry">
+        <p class="period">2025 – 2026</p>
+        <div>
+          <h3>Licence 3 en Génie Logiciel</h3>
+          <p class="org">Institut Supérieur d'Informatique (ISI), Dakar</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="period">2022 – 2023</p>
+        <div>
+          <h3>Baccalauréat série S2</h3>
+          <p class="org">Lycée Sambou Oumani Touré, Médina Sabakh (Kaolack)</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="period">Certification</p>
+        <div>
+          <h3>Python Essentials</h3>
+          <p class="org">Cisco Networking Academy</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Projets académiques et personnels</h2>
+      <div class="entry">
+        <p class="period">Licence 3</p>
+        <div>
+          <h3>Sunu Daara <span class="tag">— Projet de fin de cycle</span></h3>
+          <p>Plateforme de recensement, cartographie, gestion et suivi des talibés et daaras au Sénégal.</p>
+          <p class="links"><span class="tech">React.js / Vite, Laravel 11, PostgreSQL</span><span class="sep">·</span>Démos :
+            <a href="https://talibevoice-publicweb.vercel.app/">site public</a>,
+            <a href="https://talibevoice-adminweb.vercel.app/login">espace admin</a>,
+            <a href="https://talibevoice-mobilepwa.vercel.app/login">application mobile (PWA)</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="period">Projet personnel</p>
+        <div>
+          <h3>Plateforme RH</h3>
+          <p>Gestion des ressources humaines (employés, congés, recrutement, formation, performance) avec accès par rôles.</p>
+          <p class="links"><span class="tech">React.js, Laravel, PostgreSQL</span><span class="sep">·</span>Démo :
+            <a href="https://rh-plateform-frontend.vercel.app/">rh-plateform-frontend.vercel.app</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="period">Autres projets</p>
+        <ul class="others">
+          <li>Gestion de stock d'une pharmacie <small>(PHP)</small></li>
+          <li>Gestion d'hôtel <small>— réservations, clients, chambres (Java)</small></li>
+          <li><a class="u" href="https://mini-projet-spring-boot.onrender.com/">Gestion de livres</a> <small>(Spring Boot)</small></li>
+          <li><a class="u" href="https://adiane.vercel.app">Portfolio personnel et CMS</a> <small>(Next.js, TypeScript, PostgreSQL)</small></li>
+          <li><a class="u" href="https://senelevanosproduits.netlify.app/">SenEleva</a> <small>— site vitrine</small></li>
+          <li><a class="u" href="https://grand-squirrel-cdca62.netlify.app/">Site vitrine café gourmand</a></li>
+          <li><a class="u" href="https://monpremiersitedeployer.netlify.app/">Plateforme d'apprentissage en ligne</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>Langues &amp; centres d'intérêt</h2>
+      <p class="lang"><b>Français</b> : lu, écrit, parlé (professionnel)<span class="sep">·</span><b>Wolof</b> : lu, écrit, parlé (maternel)<span class="sep">·</span><b>Anglais</b> : débutante</p>
+      <p class="lang" style="margin-top:0.8mm"><b>Intérêts</b> : voyage, lecture, projets web personnels</p>
+    </section>
+  </main>
+
+  <footer><span>Rigueur <b>·</b> Créativité <b>·</b> Intégrité</span><span>adiane.vercel.app</span></footer>
+</div>
+</body>
+</html>

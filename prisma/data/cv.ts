@@ -273,6 +273,15 @@ export const education = [
     endDate: "2026-01-01",
     description: null,
   },
+  {
+    // Ajouté par Aminata le 2026-12-14 (absent du CV d'origine).
+    institution: "Lycée Sambou Oumani Touré, Médina Sabakh (Kaolack)",
+    degree: "Baccalauréat série S2",
+    field: null,
+    startDate: "2022-01-01",
+    endDate: "2023-01-01",
+    description: null,
+  },
 ] as const;
 
 export const siteSettings = {
