@@ -16,11 +16,11 @@ La mise en ligne a été faite **sans domaine payant**. Les choix ci-dessous rem
 | Authentification | Seconde application Clerk « portfolio en ligne », **instance de développement** (`pk_test_` / `sk_test_`) : une instance de production Clerk exige un domaine à soi. Accès par invitation uniquement, connexion Google uniquement. Le proxy et le `ClerkProvider` ne s'appliquent qu'à `/admin` (pas de handshake Clerk sur le site public). |
 | Compte admin | Invitation envoyée depuis le Dashboard Clerk (Users → Invitations), acceptée avec Google ; rôle donné dans le Dashboard (utilisateur → Metadata → Public : `{"role":"ADMIN"}`), équivalent de `pnpm admin:provision`. |
 | Fichiers | Store Vercel Blob `mon-portfolio-blob`, accès **public**, région iad1, relié au projet (`BLOB_READ_WRITE_TOKEN`). Téléversement et retrait d'une couverture vérifiés en production. |
-| Indexation | `SITE_INDEXABLE=false` (robots `Disallow: /`) jusqu'à validation finale. |
+| Indexation | `SITE_INDEXABLE=true` depuis le 2026-12-14 (validation d'Aminata) : `robots.txt` ouvert, plus de `noindex` sur les pages publiques. |
 
 Leçon : la page « API keys » de Clerk affiche la clé secrète masquée (`••••`). Copier ce texte masqué donne une valeur de même longueur mais invalide ; le middleware répond alors `x-clerk-auth-reason: unexpected-error` et renvoie vers `/admin/login`. Copier la clé avec le bouton de copie de la section « Secret keys », et sur Vercel supprimer puis recréer la variable plutôt que l'éditer.
 
-Reste à faire : passer `SITE_INDEXABLE=true` puis redéployer ; politique de sauvegarde et procédure d'incident (§3) ; acheter un domaine et passer sur une instance Clerk de production (`pk_live_`) si le site doit durer.
+Reste à faire : politique de sauvegarde et procédure d'incident (§3) ; acheter un domaine et passer sur une instance Clerk de production (`pk_live_`) si le site doit durer.
 
 ## 1. Décisions à prendre d'abord
 
